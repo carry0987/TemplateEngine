@@ -230,6 +230,36 @@ class Template
         return $cachefile;
     }
 
+    /* Render one or more templates into a string */
+    public function render(array|string $templates, array $data = []): string
+    {
+        $level = ob_get_level();
+        ob_start();
+        try {
+            foreach ((array) $templates as $name) {
+                $file = $this->loadTemplate($name);
+                if (!is_file($file)) {
+                    self::throwError('Template file not found', $name);
+                }
+                self::includeTemplate($file, $data);
+            }
+            $output = (string) ob_get_clean();
+        } catch (\Throwable $e) {
+            while (ob_get_level() > $level) {
+                ob_end_clean();
+            }
+            throw $e;
+        }
+
+        return $output;
+    }
+
+    private static function includeTemplate(string $__file, array $__data): void
+    {
+        extract($__data, EXTR_SKIP);
+        include $__file;
+    }
+
     /* Check template expiration and md5 */
     private function checkTemplate(string $file)
     {

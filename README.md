@@ -37,9 +37,12 @@ $template = new Template([
     'auto_update' => true,
 ]);
 
-$name = 'Ada';
-include $template->loadTemplate('home.html');
+echo $template->render('home.html', ['name' => 'Ada']);
 ```
+
+`render()` returns the output as a string and accepts a single template name or a list of names, which are rendered in order and concatenated. It never sends output itself. If a template is missing or throws, a `TemplateException` or the original exception is raised and no output buffer is left open.
+
+`loadTemplate()` is still available when you need the compiled file path.
 
 Create `template/home.html`:
 
