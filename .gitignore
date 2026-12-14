@@ -27,6 +27,11 @@ vendor/
 .env.test.local
 .env.production.local
 
+# PHPUnit
+/.phpunit.cache
+.phpunit.result.cache
+
+# Logs
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*

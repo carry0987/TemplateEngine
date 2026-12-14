@@ -36,8 +36,7 @@ $template = new Template([
     'cache_lifetime' => 0,
 ]);
 
-$name = 'Ada';
-include $template->loadTemplate('home.html');
+echo $template->render('home.html', ['name' => 'Ada']);
 ```
 
 Create `template/home.html`:
@@ -47,6 +46,25 @@ Create `template/home.html`:
 ```
 
 The compiled PHP file is written to `cache/`. With `auto_update` enabled, a source file is recompiled when its content hash changes.
+
+## Rendering
+
+```php
+public function render(array|string $templates, array $data = []): string
+```
+
+`render()` compiles the template if needed, runs it, and returns the output as a string. It never echoes, sends headers, or exits, so the caller decides what to do with the result.
+
+- Pass one template name, or a list of names to render in order; the outputs are concatenated. Names are used as given, so include the extension (for example `home.html`).
+- Each key in `$data` becomes a variable in the template. Existing internal variables are never overwritten, and the template cannot access `$this`.
+- A missing template throws `carry0987\Template\Exception\TemplateException`.
+- If a template throws, output buffers opened by `render()` are closed and the exception is rethrown, so no buffer leaks to the caller.
+
+```php
+$html = $template->render(['header.html', 'body.html', 'footer.html'], $data);
+```
+
+`loadTemplate()` is still available when you only need the path of the compiled file, for example to `include` it yourself.
 
 ## Configuration options
 

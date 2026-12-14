@@ -9,6 +9,7 @@ TemplateEngine is a PHP library for compiling HTML templates and managing cache-
 ## What it does
 
 - Compiles templates into PHP cache files.
+- Renders templates into a string with `render()`, without sending output itself.
 - Renders variables, includes, conditionals, loops, blocks, and evaluated expressions.
 - Generates versioned CSS and JavaScript paths.
 - Supports CSS modules selected by a string or array of names.
@@ -16,7 +17,7 @@ TemplateEngine is a PHP library for compiling HTML templates and managing cache-
 
 ## How it works
 
-Create a `Template` instance, configure its source and cache directories, then include the compiled result of `loadTemplate()`:
+Create a `Template` instance, configure its source and cache directories, then call `render()` to get the rendered output as a string:
 
 ```php
 use carry0987\Template\Template;
@@ -30,8 +31,7 @@ $template = new Template([
     'auto_update' => true,
 ]);
 
-$title = 'Hello';
-include $template->loadTemplate('page.html');
+echo $template->render('page.html', ['title' => 'Hello']);
 ```
 
 Template files are trusted source code. Tags such as `{echo ...}`, `{eval ...}`, conditions, and loops compile to PHP, so do not allow untrusted users to edit template files.
